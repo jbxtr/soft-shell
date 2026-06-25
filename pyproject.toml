@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soft-shell"
+version = "0.1.0"
+description = "A soft protective shell around dangerous shell commands."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+keywords = ["cli", "safety", "shell", "wrapper", "rm", "guard"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+softshell = "softshell.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/jbxtr/soft-shell"
+
+[tool.setuptools.packages.find]
+include = ["softshell*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
